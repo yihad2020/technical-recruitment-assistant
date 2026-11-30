@@ -19,11 +19,11 @@ docker run --rm -p 3000:3000 recruitment-assistant
 
 ## Public preview
 
-This release is intended for fictional or anonymized documents only. The feedback dialog asks about usefulness and demand for a private desktop version. It copies feedback to the clipboard (or downloads a text file) and links to the developer’s portfolio; no feedback is transmitted automatically. Candidate information is never included by the feedback generator. Do not paste confidential details into feedback.
+This release is intended for fictional or anonymized documents only. Customize the wallpaper using Appearance in the sidebar. Six palettes and five patterns can be combined; only those two preferences are stored in browser localStorage. Candidate information is not stored by the appearance feature.
 
 ## Features
 
-- Unbranded desktop-style wizard: role details, candidate documents, requirement review and summary. Responsive, keyboard-accessible English/Spanish interface with a bundled mountain wallpaper.
+- Unbranded desktop-style wizard: role details, candidate documents, requirement review and summary. Responsive, keyboard-accessible English/Spanish interface with a customizable wallpaper (mountains, clouds, waves, dots or solid colors).
 - Optional company, role title, region and compensation fields included in reports. Close/reopen preserves information in the current tab only; no persistent drafts.
 - Job requirement suggestions based on an editable technology catalog. Recruiter confirms each requirement and priority; custom requirements can be added.
 - Literal technology mentions with original résumé excerpts; no fit score or hiring recommendation.
@@ -47,7 +47,7 @@ The MVP deliberately uses vanilla JavaScript ES modules and Node's standard libr
 
 ## Privacy and security
 
-Use only documents you have permission to review. Pasted and TXT/MD text is processed in memory in the browser; PDF/DOCX files travel to the server, are stored temporarily in an isolated temp directory, and are removed in a finally block. Avoid sending confidential material to an untrusted deployment. The application does not persist candidate profiles or log document content. GitHub receives repository API requests; no résumé data is sent to GitHub. Browser downloads persist on your device. Clear workspace removes the session's contents. No protected-trait inference or automated selection decisions.
+Use only documents you have permission to review. Pasted and TXT/MD text is processed in memory in the browser; PDF/DOCX files travel to the server, are stored temporarily in an isolated temp directory, and are removed in a finally block. Avoid sending confidential material to an untrusted deployment. The application does not persist candidate profiles or log document content. GitHub receives repository API requests; no résumé data is sent to GitHub. Browser downloads persist on your device. Clear workspace removes the session's contents; wallpaper preferences are independent and can be restored to defaults in Appearance. No protected-trait inference or automated selection decisions.
 
 The server uses input and extraction size limits, process timeouts, request throttling, a concurrency cap, strict URL validation, same-origin controls and a content security policy. Rate limiting is in-memory and keyed to socket IP; behind a reverse proxy it may apply to all users together. For a public pilot, configure HTTPS, a reverse proxy with per-client limits, isolated non-root extraction workers, resource limits, monitoring, and an applicable privacy notice. Do not treat this as audited production infrastructure.
 
