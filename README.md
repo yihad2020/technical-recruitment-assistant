@@ -70,6 +70,12 @@ npm test
 
 ## Deploy
 
+### Vercel
+
+The Node entry point `src/server.mjs` exports an HTTP handler by default for Vercel's Node runtime, while `npm start` continues to run the local HTTP server. Static asset reads are explicit so the function bundler can trace them. Import the repository at its root, use the detected Node.js backend and Node 22, and leave build/output overrides unset. The PWA is served at the origin root. Native PDF/DOCX extraction requires `pdftotext` and `unzip`; these are not guaranteed in a regular Vercel Functions runtime. If unavailable, paste text or use TXT/MD, or deploy the Docker image below for the full document workflow. Standard Vercel function payload limits also apply. Validate the deployed site and installation before sharing.
+
+### Docker
+
 Deploy the Dockerfile to a container host with HTTPS, e.g. a Docker-capable service. It listens on `PORT` (default 3000). `REQUESTS_PER_MINUTE` defaults to 12. No secrets are required; GitHub unauthenticated API limits apply. Review privacy and infrastructure controls before enabling real candidate uploads in a public deployment.
 
 ## Roadmap
