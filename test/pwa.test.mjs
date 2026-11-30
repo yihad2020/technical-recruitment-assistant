@@ -25,7 +25,7 @@ test('worker caches only static shell, not API requests or forced updates',()=>{
 test('PWA endpoints deliver manifest, scripts and PNGs',async()=>{
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));try{
  const base='http://127.0.0.1:'+server.address().port;
- for(const [path,type] of [['/manifest.webmanifest','application/manifest+json'],['/service-worker.js','text/javascript'],['/draft.mjs?v=1.1.0','text/javascript'],['/pwa.mjs?v=1.1.0','text/javascript'],['/icon-192.png','image/png'],['/icon-512.png','image/png']]){const res=await fetch(base+path);assert.equal(res.status,200);assert.ok(res.headers.get('content-type').startsWith(type));await res.arrayBuffer();}
+ for(const [path,type] of [['/manifest.webmanifest','application/manifest+json'],['/service-worker.js','text/javascript'],['/draft.mjs?v=1.1.1','text/javascript'],['/pwa.mjs?v=1.1.1','text/javascript'],['/icon-192.png','image/png'],['/icon-512.png','image/png']]){const res=await fetch(base+path);assert.equal(res.status,200);assert.ok(res.headers.get('content-type').startsWith(type));await res.arrayBuffer();}
  }finally{await new Promise(r=>server.close(r));}
 });
 
@@ -35,7 +35,7 @@ test('Vercel default export handles requests without starting a listener',async(
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  try{
   const base='http://127.0.0.1:'+server.address().port;
-  for(const path of ['/','/favicon.ico','/manifest.webmanifest','/service-worker.js','/app.mjs?v=1.1.0','/bg-mountains.svg']){
+  for(const path of ['/','/favicon.ico','/manifest.webmanifest','/service-worker.js','/app.mjs?v=1.1.1','/bg-mountains.svg']){
    const response=await fetch(base+path);assert.equal(response.status,200,path);assert.ok((await response.arrayBuffer()).byteLength>0);
   }
   const bad=await fetch(base+'/api/extract?type=pdf',{method:'POST',body:'bad'});assert.equal(bad.status,400);

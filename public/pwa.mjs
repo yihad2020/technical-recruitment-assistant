@@ -1,7 +1,7 @@
 
 export const pwaSpanish={
  installApp:'Instalar app',installTitle:'Instalar espacio de reclutamiento',installHelp:'En Chrome o Edge, abre el menú y busca Instalar aplicación o Aplicaciones → Instalar este sitio como aplicación. En Safari para macOS, usa Archivo → Añadir al Dock. La instalación depende del navegador y requiere HTTPS o localhost.',
- installOffline:'Tras la primera carga en línea correcta, el análisis de texto y la creación de guías pueden funcionar sin conexión. La extracción de PDF/DOCX y GitHub aún requieren conexión.'
+ installOffline:'Tras la primera carga en línea correcta, el análisis de texto y la creación de guías pueden funcionar sin conexión. La extracción de DOCX y GitHub requieren conexión. Para leer PDF sin conexión, el lector PDF debe haberse cargado correctamente.'
 };
 export function setupPwa({document,window,tr}){
  const $=id=>document.getElementById(id),nav=window.navigator;
