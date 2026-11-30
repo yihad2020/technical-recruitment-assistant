@@ -1,5 +1,6 @@
 import http from 'node:http';import {readFile,mkdtemp,writeFile,rm} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join} from 'node:path';import {fileURLToPath} from 'node:url';import {execFile} from 'node:child_process';import {promisify} from 'node:util';
 const exec=promisify(execFile);const max=5*1024*1024;const files={
+  '/social-preview.jpg':['image/jpeg',()=>readFile(new URL('../public/social-preview.jpg',import.meta.url))],
   '/pdf-extract.mjs':['text/javascript; charset=utf-8',()=>readFile(new URL('../public/pdf-extract.mjs',import.meta.url))],
   '/vendor/pdfjs-6.5.438/pdf.min.mjs':['text/javascript; charset=utf-8',()=>readFile(new URL('../node_modules/pdfjs-dist/build/pdf.min.mjs',import.meta.url))],
   '/vendor/pdfjs-6.5.438/pdf.worker.min.mjs':['text/javascript; charset=utf-8',()=>readFile(new URL('../node_modules/pdfjs-dist/build/pdf.worker.min.mjs',import.meta.url))],
