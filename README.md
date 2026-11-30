@@ -19,12 +19,22 @@ docker run --rm -p 3000:3000 recruitment-assistant
 
 ## Public preview
 
-This release is intended for fictional or anonymized documents only. The interface now includes a floating Appearance button with six palettes and six backgrounds (five bundled vector wallpapers and a solid color). Only the selected palette and background are stored in the browser; no candidate content is stored by the appearance feature.
+This release is intended for fictional or anonymized documents only. The interface now includes a floating Appearance button with six palettes and six backgrounds (five bundled vector wallpapers and a solid color). Appearance preferences are stored in the browser. Saving review content is separately opt-in.
+
+## Install and work offline (v1.1.0)
+
+1. Open the HTTPS deployment (or localhost for development) in Chrome or Edge.
+2. Click **Install app**, then accept the browser prompt. If the prompt is unavailable, the button opens browser-specific installation instructions. Safari on supported macOS versions uses File → Add to Dock.
+3. Open **Local draft** to opt into saving one review. Restore it explicitly on a later visit, or delete it. Autosave is off by default. Browser storage is unencrypted, may be lost and is not a backup; use fictional/anonymized documents, export reports and avoid simultaneous editing in multiple tabs.
+4. After the first successful cache installation, pasted text, TXT/MD, review and report generation work without a network. PDF/DOCX extraction and GitHub metadata require connectivity. API responses and candidate documents are never added to service-worker caches.
+5. Updates download in the background. When notified, save/export progress, close all workspace tabs/windows, and reopen. The worker does not force reload active reviews.
+
+Deployment must serve this app at the origin root over HTTPS (localhost is also supported). No accounts, database server or additional packages are needed. A dedicated origin is recommended. Validate native installation and offline operation on the actual deployment.
 
 ## Features
 
 - Unbranded desktop-style wizard: role details, candidate documents, requirement review and summary. Responsive, keyboard-accessible English/Spanish interface with customizable bundled wallpapers.
-- Optional company, role title, region and compensation fields included in reports. Close/reopen preserves information in the current tab only; no persistent drafts.
+- Optional company, role title, region and compensation fields included in reports. Close/reopen preserves information in the current tab. Optionally enable one local draft to resume after closing.
 - Job requirement suggestions based on an editable technology catalog. Recruiter confirms each requirement and priority; custom requirements can be added.
 - Literal technology mentions with original résumé excerpts; no fit score or hiring recommendation.
 - Role-specific interview prompts and plain-language guidance (template-based).
@@ -47,7 +57,7 @@ The MVP deliberately uses vanilla JavaScript ES modules and Node's standard libr
 
 ## Privacy and security
 
-Use only documents you have permission to review. Pasted and TXT/MD text is processed in memory in the browser; PDF/DOCX files travel to the server, are stored temporarily in an isolated temp directory, and are removed in a finally block. Avoid sending confidential material to an untrusted deployment. The application does not persist candidate profiles or log document content. GitHub receives repository API requests; no résumé data is sent to GitHub. Browser downloads persist on your device. Clear workspace removes the session's contents. No protected-trait inference or automated selection decisions.
+Use only documents you have permission to review. Pasted and TXT/MD text is processed in memory in the browser; PDF/DOCX files travel to the server, are stored temporarily in an isolated temp directory, and are removed in a finally block. Avoid sending confidential material to an untrusted deployment. The server does not persist candidate profiles or log document content. Optional local drafts store one review in IndexedDB, including text, requirements and notes; the draft is not encrypted. GitHub receives repository API requests; no résumé data is sent to GitHub. Browser downloads persist on your device. Clear workspace removes the session's contents and deletes the active autosaved draft, if enabled. An independently saved draft can be deleted from Local draft. No protected-trait inference or automated selection decisions.
 
 The server uses input and extraction size limits, process timeouts, request throttling, a concurrency cap, strict URL validation, same-origin controls and a content security policy. Rate limiting is in-memory and keyed to socket IP; behind a reverse proxy it may apply to all users together. For a public pilot, configure HTTPS, a reverse proxy with per-client limits, isolated non-root extraction workers, resource limits, monitoring, and an applicable privacy notice. Do not treat this as audited production infrastructure.
 
