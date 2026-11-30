@@ -1,29 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {appearanceKey,defaultAppearance,normalizeAppearance,readAppearance,saveAppearance,paletteNames,patternNames} from '../public/appearance.mjs';
-test('appearance defaults and independent validated choices',()=>{
- assert.deepEqual(normalizeAppearance(null),defaultAppearance);
- assert.deepEqual(normalizeAppearance({palette:'sage',pattern:'clouds',candidate:'private'}),{palette:'sage',pattern:'clouds'});
- assert.deepEqual(normalizeAppearance({palette:'bad',pattern:'dots'}),{palette:'blue',pattern:'dots'});
-});
-test('appearance round trip stores only allowed preferences',()=>{
- const values=new Map(), storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
- assert.equal(saveAppearance(storage,{palette:'rose',pattern:'waves',resume:'private'}),true);
- assert.deepEqual(readAppearance(storage),{palette:'rose',pattern:'waves'});
- assert.deepEqual(JSON.parse(values.get(appearanceKey)),{palette:'rose',pattern:'waves'});
-});
-test('invalid or unavailable browser storage falls back safely',()=>{
- assert.deepEqual(readAppearance({getItem:()=>'{bad json'}),defaultAppearance);
- assert.deepEqual(readAppearance(undefined),defaultAppearance);
- assert.equal(saveAppearance(undefined,defaultAppearance),false);
-});
-test('all appearance controls exist, and feedback was removed',()=>{
- const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
- const app=readFileSync(new URL('../public/app.mjs',import.meta.url),'utf8');
- const css=readFileSync(new URL('../public/styles.css',import.meta.url),'utf8');
- for(const name of paletteNames){assert.ok(html.includes('data-palette-option="'+name+'"'));assert.ok(css.includes('data-palette='+name)||name==='blue');}
- for(const name of patternNames){assert.ok(html.includes('data-pattern-option="'+name+'"'));assert.ok(css.includes('data-pattern='+name)||name==='mountains');}
- assert.ok(!/feedbackDialog|feedbackOpen|feedbackSummary|feedbackForm/.test(html+app));
- assert.ok(app.includes('setupAppearance({document,window,translate:tr})'));
-});
+import {paletteNames,patternNames,defaults,key,normalize,read,save} from '../public/appearance.mjs';
+import {createServer} from '../src/server.mjs';
+const memory=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}};
+test('all 36 palette and pattern combinations persist independently',()=>{const storage=memory();for(const palette of paletteNames)for(const pattern of patternNames){assert.equal(save(storage,{palette,pattern,resume:'private'}),true);assert.deepEqual(read(storage),{palette,pattern});assert.deepEqual(JSON.parse(storage.getItem(key)),{palette,pattern});}assert.equal(paletteNames.length*patternNames.length,36);});
+test('invalid preferences and inaccessible storage fail safely',()=>{assert.deepEqual(normalize(null),defaults);assert.deepEqual(normalize({palette:'bad',pattern:'solid'}),{palette:'blue',pattern:'solid'});const storage=memory();storage.setItem(key,'{broken');assert.deepEqual(read(storage),defaults);assert.deepEqual(read(undefined),defaults);assert.equal(save(undefined,defaults),false);});
+test('old preferences migrate and reset',()=>{const storage=memory();storage.setItem('recruitment-workspace.appearance.v1',JSON.stringify({palette:'sage',pattern:'dots'}));assert.deepEqual(read(storage),{palette:'sage',pattern:'grid'});save(storage,defaults);assert.deepEqual(read(storage),defaults);});
+test('every appearance option has matching markup and styling; feedback remains removed',()=>{const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8'),css=readFileSync(new URL('../public/styles.css',import.meta.url),'utf8');for(const palette of paletteNames){assert.ok(html.includes(`data-palette-option="${palette}"`));assert.ok(css.includes(`.palette-${palette}`));}for(const pattern of patternNames){assert.ok(html.includes(`data-pattern-option="${pattern}"`));assert.ok(css.includes(`.pattern-${pattern}`));}assert.match(css,/background-image:var\(--wall-image\)/);assert.match(css,/background-blend-mode:luminosity/);assert.doesNotMatch(html,/feedbackDialog|feedbackOpen|feedbackSummary/);});
+test('server serves every wallpaper and appearance module with correct MIME type',async()=>{const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const base=`http://127.0.0.1:${server.address().port}`;for(const pattern of patternNames.filter(p=>p!=='solid')){const res=await fetch(`${base}/bg-${pattern}.svg`);assert.equal(res.status,200);assert.match(res.headers.get('content-type'),/image\/svg\+xml/);assert.match(await res.text(),/<svg/);}const script=await fetch(base+'/appearance.mjs?v=1.0.4');assert.equal(script.status,200);assert.match(script.headers.get('content-type'),/javascript/);assert.match(await script.text(),/setupAppearance/);}finally{await new Promise(r=>server.close(r));}});
+
+test('appearance launcher uses an artist palette icon',()=>{const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');const button=html.match(/<button id="appearanceOpen"[\s\S]*?<\/button>/)?.[0];assert.ok(button);assert.equal((button.match(/<circle /g)||[]).length,4);assert.doesNotMatch(button,/✦|sparkle/i);assert.match(button,/aria-haspopup="dialog"/);});

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fbfd"/>
+      <stop offset="45%" stop-color="#dbeaf3"/>
+      <stop offset="100%" stop-color="#bfd4e3"/>
+    </linearGradient>
+    <filter id="blur1"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <g opacity=".55" filter="url(#blur2)">
+    <path d="M0 390C150 320 280 290 430 320S720 420 880 390s210-150 380-160 260 40 340 100V0H0Z" fill="#eff6fa"/>
+  </g>
+  <g opacity=".5" filter="url(#blur1)">
+    <path d="M0 430c120-10 250-70 390-40s200 90 340 80 220-110 380-120 300 30 490 130v100H0Z" fill="#d8e6ef"/>
+  </g>
+  <path d="M0 650c110-130 190-240 300-240 70 0 120 45 165 105 20 27 36 39 54 39 23 0 37-16 64-54 43-61 102-137 181-137 88 0 166 92 267 202 33 36 58 51 88 51 33 0 58-18 96-63 55-67 114-137 204-137 74 0 135 44 181 88V1000H0Z" fill="#9fb7c8"/>
+  <path d="M0 735c103-126 182-221 274-221 67 0 121 50 167 111 24 32 41 46 65 46 26 0 42-16 73-60 53-76 115-174 214-174 93 0 173 96 286 221 28 31 52 43 83 43 34 0 60-18 96-56 66-70 137-145 245-145 79 0 141 39 197 77V1000H0Z" fill="#7e9db4"/>
+  <path d="M0 815c108-116 204-183 286-183 76 0 132 55 183 113 24 27 43 39 66 39 25 0 45-17 84-63 54-63 123-144 232-144 111 0 201 81 312 184 28 26 56 39 92 39 42 0 70-20 117-61 69-60 147-127 268-127 76 0 130 22 160 39v349H0Z" fill="#5f7f99"/>
+</svg>

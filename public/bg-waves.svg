@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef5f9"/>
+      <stop offset="100%" stop-color="#d6e4ec"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#base)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".34" stroke-width="2.5">
+    <path d="M-60 215C85 160 240 160 390 215s305 55 450 0 300-55 450 0 305 55 450 0"/>
+    <path d="M-60 300C85 245 240 245 390 300s305 55 450 0 300-55 450 0 305 55 450 0"/>
+    <path d="M-60 385C85 330 240 330 390 385s305 55 450 0 300-55 450 0 305 55 450 0"/>
+    <path d="M-60 470C85 415 240 415 390 470s305 55 450 0 300-55 450 0 305 55 450 0"/>
+    <path d="M-60 555C85 500 240 500 390 555s305 55 450 0 300-55 450 0 305 55 450 0"/>
+  </g>
+  <path d="M0 590c160 80 310 100 450 55s200-125 370-125 264 104 458 104 249-69 322-109v485H0Z" fill="#aac4d4" opacity=".95"/>
+  <path d="M0 700c135 64 251 78 366 51s214-98 347-98 231 70 364 70 276-69 523-165v442H0Z" fill="#85a8bd" opacity=".96"/>
+  <path d="M0 796c167 75 355 72 536 7s284-143 435-143 360 67 629 198v142H0Z" fill="#5f839a"/>
+</svg>
