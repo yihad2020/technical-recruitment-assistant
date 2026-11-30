@@ -1,0 +1,71 @@
+# Technical Recruitment Assistant
+
+A free, bilingual workspace for recruiters to prepare technical screening interviews. Paste a job description and résumé or upload documents, confirm the requirements, then review source excerpts, interview questions and notes. No accounts, candidate ranking, or stored candidate profiles.
+
+## Run locally
+
+Node.js 22+ is required. No npm dependencies or API keys are needed.
+
+```bash
+npm start
+```
+
+Open http://localhost:3000. Try the fictional sample candidate to explore the complete workflow. Text and Markdown uploads work in the browser. PDF and DOCX uploads require `pdftotext` (Poppler) and `unzip` on the server; scanned PDFs are not OCR'd. On Windows, Docker is the simplest option for the full document workflow.
+
+```bash
+docker build -t recruitment-assistant .
+docker run --rm -p 3000:3000 recruitment-assistant
+```
+
+## Public preview
+
+This release is intended for fictional or anonymized documents only. The feedback dialog asks about usefulness and demand for a private desktop version. It copies feedback to the clipboard (or downloads a text file) and links to the developer’s portfolio; no feedback is transmitted automatically. Candidate information is never included by the feedback generator. Do not paste confidential details into feedback.
+
+## Features
+
+- Unbranded desktop-style wizard: role details, candidate documents, requirement review and summary. Responsive, keyboard-accessible English/Spanish interface with a bundled mountain wallpaper.
+- Optional company, role title, region and compensation fields included in reports. Close/reopen preserves information in the current tab only; no persistent drafts.
+- Job requirement suggestions based on an editable technology catalog. Recruiter confirms each requirement and priority; custom requirements can be added.
+- Literal technology mentions with original résumé excerpts; no fit score or hiring recommendation.
+- Role-specific interview prompts and plain-language guidance (template-based).
+- Optional public GitHub repository metadata via GitHub's REST API; no attribution of repository code to a candidate.
+- In-session notes preserved while editing documents and requirements, plain-text report download and printable PDF through the browser. Clear the workspace before switching to a different candidate.
+- PDF/DOCX extraction on a Node HTTP server after explicit upload confirmation; text/Markdown stay client-side. Pending uploads disable workflow advancement, and manual edits invalidate stale file reads.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Responsive browser interface] --> B[Client-side requirement and evidence engine]
+    B --> C[Interview questions and export]
+    A --> D[Node HTTP server]
+    D --> E[Temporary PDF/DOCX text extraction]
+    D --> F[Public GitHub metadata API]
+```
+
+The MVP deliberately uses vanilla JavaScript ES modules and Node's standard library, rather than a frontend framework or external LLM. It runs without paid services and without a package install. The analysis is a transparent keyword/alias heuristic, not semantic retrieval or verification of skills. It has limited handling of negation, mixed-language text, experience levels and formatting; review the original document and edit suggestions. This version does not include RAG, embeddings, AWS, LangGraph, candidate portfolio crawling, or repository source-code analysis.
+
+## Privacy and security
+
+Use only documents you have permission to review. Pasted and TXT/MD text is processed in memory in the browser; PDF/DOCX files travel to the server, are stored temporarily in an isolated temp directory, and are removed in a finally block. Avoid sending confidential material to an untrusted deployment. The application does not persist candidate profiles or log document content. GitHub receives repository API requests; no résumé data is sent to GitHub. Browser downloads persist on your device. Clear workspace removes the session's contents. No protected-trait inference or automated selection decisions.
+
+The server uses input and extraction size limits, process timeouts, request throttling, a concurrency cap, strict URL validation, same-origin controls and a content security policy. Rate limiting is in-memory and keyed to socket IP; behind a reverse proxy it may apply to all users together. For a public pilot, configure HTTPS, a reverse proxy with per-client limits, isolated non-root extraction workers, resource limits, monitoring, and an applicable privacy notice. Do not treat this as audited production infrastructure.
+
+## Test
+
+```bash
+npm run check
+npm test
+```
+
+## Deploy
+
+Deploy the Dockerfile to a container host with HTTPS, e.g. a Docker-capable service. It listens on `PORT` (default 3000). `REQUESTS_PER_MINUTE` defaults to 12. No secrets are required; GitHub unauthenticated API limits apply. Review privacy and infrastructure controls before enabling real candidate uploads in a public deployment.
+
+## Roadmap
+
+1. Validate the workflow with recruiters using synthetic résumés.
+2. Add optional grounded model outputs with explicit consent, structured schema validation, evaluation datasets and a server-side provider adapter; add semantic retrieval only when multiple evidence documents justify it.
+3. Add richer source evidence (candidate-authorized repository files, portfolio material), stronger document isolation and deployment telemetry that excludes candidate data.
+
+Developed by [Yihad Salek](https://yihadsalek.vercel.app/) · [GitHub](https://github.com/yihad2020)
